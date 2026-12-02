@@ -1,0 +1,2 @@
+import type {ReactNode} from 'react';
+export function MetricCard({label,value,sub,icon,tone='blue'}:{label:string;value:string;sub:string;icon:ReactNode;tone?:'blue'|'amber'|'green'}){return <article className="metric-card"><div className="metric-top"><span className={`metric-icon ${tone}`}>{icon}</span><span className="metric-period">Last 30 days</span></div><p className="metric-label">{label}</p><div className="metric-value">{value}</div><p className="metric-sub">{sub}</p></article>}

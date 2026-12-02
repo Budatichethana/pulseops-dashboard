@@ -1,0 +1,3 @@
+import type {DataIssue,UsageRecord} from '../types';
+/** Filter issue records using exact raw service labels; normalized labels are never used to merge identities. */
+export function filterQualityIssues(issues:DataIssue[],service:string):DataIssue[]{if(!service)return issues;return issues.flatMap(issue=>{const matched:{record:UsageRecord;index:number}[]=[];issue.records.forEach((record,position)=>{const originalIndex=issue.indexes[position];if(record&&typeof record==='object'&&record.service===service&&typeof originalIndex==='number')matched.push({record,index:originalIndex});});return matched.length?[{...issue,records:matched.map(item=>item.record),indexes:matched.map(item=>item.index)}]:[];});}

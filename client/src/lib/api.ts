@@ -1,0 +1,2 @@
+import type { DashboardData } from '../types';
+export async function getDashboard(service:string,signal?:AbortSignal):Promise<DashboardData>{const q=service?`?service=${encodeURIComponent(service)}`:'';const r=await fetch(`/api/dashboard${q}`,{signal,cache:'no-store'});if(!r.ok){const body=await r.json().catch(()=>null);throw new Error(body?.error||`Dashboard request failed (${r.status})`);}return r.json() as Promise<DashboardData>}
